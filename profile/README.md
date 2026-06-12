@@ -23,18 +23,31 @@
 
 FlxOS provides a complete application framework with a graphical user interface, modular hardware abstraction, and a powerful profile-based build system — all from a single codebase.
 
+### 🖼️ Product Preview
+
+<table>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/flxos-labs/flxos-labs/main/public/images/screenshots/scr_20260312_162354_sleek_app_launcher.png" width="180" alt="App launcher"/><br/><sub>App launcher</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/flxos-labs/flxos-labs/main/public/images/screenshots/scr_20260312_162819_notification_panel.png" width="180" alt="Notifications"/><br/><sub>Notifications</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/flxos-labs/flxos-labs/main/public/images/screenshots/scr_20260312_162917_quickaccess_panel.png" width="180" alt="Quick access"/><br/><sub>Quick access</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/flxos-labs/flxos-labs/main/public/images/screenshots/scr_20260312_163129_open_image_in_image_viewer_from_files_app_side_by_side_with_dynamic_dwindle_layout.png" width="180" alt="Multi-window"/><br/><sub>Multi-window</sub></td>
+  </tr>
+</table>
+
 ### ✨ Highlights
 
 | | Feature | Description |
 |---|---|---|
-| 🖥️ | **Rich Touch UI** | LVGL-powered interface with theming, animations, and smooth interactions |
-| 🔌 | **Multi-Board Support** | Profile system targeting ESP32, ESP32-S2, S3, C3, C6, H2, and P4 |
-| 📱 | **Built-in Applications** | Calendar, File Manager, Image Viewer, Text Editor, Settings, System Info & more |
-| 🛜 | **Connectivity** | WiFi, networking, and related system services |
+| 🖥️ | **Desktop Shell** | Window manager (dwindle layout), app launcher, status bar, notifications, quick access, and gestures |
+| 📱 | **App Framework** | Manifest-driven applications, intent routing, MIME handlers, and URL schemes |
+| ⚙️ | **Service Lifecycle** | Dependency-aware startup, health checks, watchdog integration, and self-healing |
+| 🔌 | **Hardware Portability** | Unified YAML-based hardware profile definition per board (ESP32, S2, S3, C3, C6, H2, P4) |
+| 🎨 | **Rich Touch UI** | LVGL-powered interface with theming, animations, and smooth interactions |
 | 🧩 | **Modular Architecture** | Clean separation across Core, Kernel, HAL, UI, and Services layers |
-| ⚡ | **One-Command Builds** | Unified CLI for profile selection, building, flashing, and releasing |
-| 🎨 | **Display-Agnostic** | LovyanGFX backend supporting ILI9341, ST7789, and many more controllers |
-| 🔧 | **Headless Mode** | Run without a display for embedded or server use cases |
+| ⚡ | **One-Command Builds** | Unified CLI (`flxos.py`) for profile selection, building, flashing, and environment diagnostics |
+| 🛠️ | **Core Runtime** | EventBus, system preferences, diagnostic tools, and storage management utilities |
+| 🔧 | **Display-Agnostic** | LovyanGFX backend supporting ILI9341, ST7789, and other controllers |
+| 🎛️ | **Headless Mode** | Run without a display for embedded or server use cases |
 
 ### 🏗️ Architecture
 
@@ -44,9 +57,11 @@ FlxOS
 ├── Apps/             App framework and lifecycle management
 ├── Core/             Core OS headers and utilities
 ├── Firmware/         Firmware entry point and initialization
+├── FlxApp/           App runtime library base and SDK
 ├── HalModule/        Hardware Abstraction Layer (HAL)
 ├── Kernel/           Kernel services (tasks, memory, logging)
 ├── Connectivity/     WiFi and networking modules
+├── Libraries/        Third-party libraries (LovyanGFX, LVGL, dhcpserver)
 ├── Services/         System services
 ├── System/           Drivers, buses, and peripherals
 ├── UI/               LVGL UI framework, themes, and widgets
@@ -56,31 +71,44 @@ FlxOS
 
 ### ⚙️ Quick Start
 
+#### Prerequisites
+- **ESP-IDF v6.0.1** (installed and sourced: `source $IDF_PATH/export.sh`)
+- Python 3.10+
+- Git
+
+#### 1. Clone the Repository
 ```bash
-# Clone
-git clone --recurse-submodules https://github.com/flxos-labs/flxos.git && cd flxos
-
-# Select a profile and build
-python flxos.py select esp32s3-ili9341-xpt
-python flxos.py build
-
-# Flash to device
-python flxos.py flash --port /dev/ttyUSB0
+git clone --recurse-submodules https://github.com/flxos-labs/flxos.git
+cd flxos
 ```
 
-> **Prerequisites:** [ESP-IDF v5.5+](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/), Python 3.10+, CMake 3.16+
+#### 2. Select, Build & Flash
+```bash
+# List available hardware profiles
+python flxos.py list
+
+# Select your board profile (e.g. esp32s3-ili9341-xpt)
+python flxos.py select esp32s3-ili9341-xpt
+
+# Build the firmware
+python flxos.py build
+
+# Flash to device (adjust port as needed)
+python flxos.py flash --port /dev/ttyUSB0
+```
+*Note: Windows users should replace `/dev/ttyUSB0` with the corresponding COM port (e.g., `COM3`).*
 
 ## 📦 Repositories
 
 | Repository | Description |
 |---|---|
 | [`flxos`](https://github.com/flxos-labs/flxos) | The main FlxOS operating system |
-| [`flxos-labs.github.io`](https://github.com/flxos-labs/flxos-labs.github.io) | Project website and documentation |
+| [`flxos-labs`](https://github.com/flxos-labs/flxos-labs) | Project website and documentation |
 
 ## 🛠️ Tech Stack
 
 <p>
-  <img src="https://img.shields.io/badge/ESP--IDF-v5.5-E7352C?logo=espressif&logoColor=white" alt="ESP-IDF" />
+  <img src="https://img.shields.io/badge/ESP--IDF-v6.0.1-E7352C?logo=espressif&logoColor=white" alt="ESP-IDF" />
   <img src="https://img.shields.io/badge/LVGL-9.x-6B3FA0?logo=data:image/svg+xml;base64,&logoColor=white" alt="LVGL" />
   <img src="https://img.shields.io/badge/LovyanGFX-1.x-00A98F" alt="LovyanGFX" />
   <img src="https://img.shields.io/badge/C++-17-00599C?logo=cplusplus&logoColor=white" alt="C++" />
